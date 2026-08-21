@@ -11,11 +11,13 @@ import re
 from typing import Any, Dict, Optional
 
 try:
-    from google import genai
-    from google.genai import types as genai_types
+    from google import genai  # type: ignore
     GENAI_NEW = True
 except ImportError:
-    import google.generativeai as genai_old  # type: ignore
+    try:
+        import google.generativeai as genai_old  # type: ignore
+    except ImportError:
+        genai_old = None
     GENAI_NEW = False
 
 from config import GEMINI_API_KEY
