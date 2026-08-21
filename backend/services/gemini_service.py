@@ -23,36 +23,42 @@ from config import GEMINI_API_KEY
 logger = logging.getLogger(__name__)
 
 
-def _get_client():
-    """Return the appropriate Gemini client."""
-    if not GEMINI_API_KEY:
-        return None
-    if GENAI_NEW:
-        return genai.Client(api_key=GEMINI_API_KEY)
-    else:
-        genai_old.configure(api_key=GEMINI_API_KEY)
-        return genai_old.GenerativeModel("gemini-1.5-flash")
+CANDIDATE_MODELS = [
+    "gemini-2.5-flash",
+    "gemini-flash-latest",
+    "gemini-1.5-flash",
+    "gemini-2.5-pro",
+    "gemini-pro-latest",
+]
 
 
 def _generate(prompt: str) -> Optional[str]:
-    """Generate text from a prompt using whichever SDK is available."""
+    """Generate text from a prompt using whichever SDK/model is available."""
     if not GEMINI_API_KEY:
         return None
-    try:
-        if GENAI_NEW:
-            client = genai.Client(api_key=GEMINI_API_KEY)
-            response = client.models.generate_content(
-                model="gemini-3.6-flash",
-                contents=prompt,
-            )
-            return response.text
-        else:
-            model = genai_old.GenerativeModel("gemini-1.5-flash")
-            response = model.generate_content(prompt)
-            return response.text
-    except Exception as e:
-        logger.error("Gemini generation error: %s", e)
-        return None
+
+    for model_name in CANDIDATE_MODELS:
+        try:
+            if GENAI_NEW:
+                client = genai.Client(api_key=GEMINI_API_KEY)
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                )
+                if response and response.text:
+                    return response.text
+            else:
+                genai_old.configure(api_key=GEMINI_API_KEY)
+                model = genai_old.GenerativeModel(model_name)
+                response = model.generate_content(prompt)
+                if response and response.text:
+                    return response.text
+        except Exception as e:
+            logger.warning("Gemini generation failed for model %s: %s", model_name, e)
+            continue
+
+    logger.error("All Gemini models failed to generate content.")
+    return None
 
 
 def _safe_parse_json(text: str) -> Optional[Dict[str, Any]]:
