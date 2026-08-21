@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -9,7 +9,9 @@ import {
   Sparkles,
   Search,
   Plus,
-  ShieldCheck
+  ShieldCheck,
+  Palette,
+  Check
 } from 'lucide-react';
 
 const navItems = [
@@ -19,9 +21,26 @@ const navItems = [
   { to: '/jobs',       label: 'Job Roles',  icon: Briefcase,       badge: null },
 ];
 
+const THEMES = [
+  { id: 'midnight',  name: 'Midnight Indigo', short: 'Indigo', color: '#818cf8' },
+  { id: 'emerald',   name: 'Emerald Fintech', short: 'Emerald', color: '#34d399' },
+  { id: 'royalblue', name: 'Royal Blue',      short: 'Royal',   color: '#60a5fa' },
+  { id: 'cyberpunk', name: 'Cyberpunk Neon',  short: 'Neon',    color: '#f472b6' },
+];
+
 export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
+
+  const [theme, setTheme] = useState<string>(() => {
+    return localStorage.getItem('app-theme') || 'midnight';
+  });
+  const [showThemeMenu, setShowThemeMenu] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('app-theme', theme);
+  }, [theme]);
 
   const getPageTitle = () => {
     switch (location.pathname) {
@@ -32,6 +51,8 @@ export default function Layout() {
       default: return 'Smart Resume Screener';
     }
   };
+
+  const currentThemeObj = THEMES.find(t => t.id === theme) || THEMES[0];
 
   return (
     <div className="app-layout">
@@ -109,6 +130,94 @@ export default function Layout() {
           </div>
 
           <div className="flex items-center gap-3">
+            {/* Live Theme Switcher */}
+            <div style={{ position: 'relative' }}>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => setShowThemeMenu(v => !v)}
+                style={{ gap: 6 }}
+                title="Change Color Theme"
+              >
+                <div
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: '50%',
+                    background: currentThemeObj.color,
+                    boxShadow: `0 0 6px ${currentThemeObj.color}`
+                  }}
+                />
+                <Palette size={14} />
+                <span>{currentThemeObj.short}</span>
+              </button>
+
+              {showThemeMenu && (
+                <>
+                  <div
+                    style={{ position: 'fixed', inset: 0, zIndex: 998 }}
+                    onClick={() => setShowThemeMenu(false)}
+                  />
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: 0,
+                      top: 'calc(100% + 8px)',
+                      background: 'var(--bg-card-solid)',
+                      border: '1px solid var(--border-hover)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: '8px',
+                      width: 200,
+                      boxShadow: 'var(--shadow-lg)',
+                      zIndex: 999,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 4
+                    }}
+                  >
+                    <div style={{ padding: '4px 8px', fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                      Select Theme
+                    </div>
+                    {THEMES.map(t => (
+                      <button
+                        key={t.id}
+                        onClick={() => {
+                          setTheme(t.id);
+                          setShowThemeMenu(false);
+                        }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 10,
+                          padding: '8px 10px',
+                          borderRadius: 'var(--radius-sm)',
+                          background: theme === t.id ? 'rgba(255,255,255,0.08)' : 'transparent',
+                          border: 'none',
+                          color: theme === t.id ? '#fff' : 'var(--text-secondary)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          fontSize: 13,
+                          fontWeight: theme === t.id ? 600 : 500,
+                          transition: 'var(--transition)'
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: 12,
+                            height: 12,
+                            borderRadius: '50%',
+                            background: t.color,
+                            boxShadow: `0 0 6px ${t.color}`
+                          }}
+                        />
+                        <span style={{ flex: 1 }}>{t.name}</span>
+                        {theme === t.id && <Check size={14} style={{ color: t.color }} />}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
             <button
               className="btn btn-outline btn-sm"
               onClick={() => navigate('/jobs')}

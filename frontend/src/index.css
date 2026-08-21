@@ -1,25 +1,24 @@
 /* ── Smart Resume Screener — Executive Design System ────────────────────────── */
 
 /* ── Typography & Variables ────────────────────────────────────────────────── */
-:root {
-  /* Surface & Backgrounds */
+:root,
+[data-theme="midnight"] {
+  /* Midnight Indigo (Default) */
   --bg-app:          #080c14;
   --bg-sidebar:      #0c121e;
-  --bg-header:       rgba(12, 18, 30, 0.8);
+  --bg-header:       rgba(12, 18, 30, 0.85);
   --bg-card:         rgba(16, 24, 39, 0.7);
   --bg-card-hover:   rgba(24, 35, 56, 0.85);
   --bg-card-solid:   #111a2b;
   --bg-input:        rgba(10, 16, 28, 0.8);
   --bg-tertiary:     rgba(255, 255, 255, 0.03);
 
-  /* Borders & Dividers */
   --border-subtle:   rgba(255, 255, 255, 0.06);
   --border-card:     rgba(255, 255, 255, 0.08);
   --border-hover:    rgba(99, 102, 241, 0.35);
   --border-active:   #6366f1;
   --border-focus:    rgba(99, 102, 241, 0.6);
 
-  /* Primary Accent & AI Palette */
   --primary-50:      #eef2ff;
   --primary-100:     #e0e7ff;
   --primary-200:     #c7d2fe;
@@ -29,7 +28,6 @@
   --primary-700:     #4338ca;
   --primary-glow:    rgba(99, 102, 241, 0.25);
 
-  /* Semantic Colors */
   --cyan-400:        #38bdf8;
   --cyan-500:        #06b6d4;
   --cyan-glow:       rgba(6, 182, 212, 0.2);
@@ -49,20 +47,17 @@
   --rose-glow:       rgba(244, 63, 94, 0.2);
   --rose-bg:         rgba(244, 63, 94, 0.12);
 
-  /* Text Typography */
   --text-primary:    #f8fafc;
   --text-secondary:  #94a3b8;
   --text-muted:      #64748b;
   --text-dim:        #475569;
 
-  /* Elevation & Glows */
   --shadow-sm:       0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md:       0 4px 16px -2px rgba(0, 0, 0, 0.3), 0 2px 6px -2px rgba(0, 0, 0, 0.2);
   --shadow-lg:       0 12px 32px -4px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
   --shadow-glow:     0 0 24px -2px var(--primary-glow);
   --shadow-glow-cyan: 0 0 24px -2px var(--cyan-glow);
 
-  /* Radius */
   --radius-xs:       4px;
   --radius-sm:       8px;
   --radius-md:       12px;
@@ -70,9 +65,101 @@
   --radius-xl:       20px;
   --radius-full:     9999px;
 
-  /* Transitions */
   --transition:      all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-slow: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="emerald"] {
+  /* Emerald Fintech */
+  --bg-app:          #05110d;
+  --bg-sidebar:      #081711;
+  --bg-header:       rgba(8, 23, 17, 0.85);
+  --bg-card:         rgba(10, 29, 22, 0.7);
+  --bg-card-hover:   rgba(16, 42, 32, 0.85);
+  --bg-card-solid:   #0d261c;
+  --bg-input:        rgba(6, 18, 14, 0.85);
+  --bg-tertiary:     rgba(255, 255, 255, 0.03);
+
+  --border-subtle:   rgba(52, 211, 153, 0.08);
+  --border-card:     rgba(52, 211, 153, 0.12);
+  --border-hover:    rgba(16, 185, 129, 0.4);
+  --border-active:   #10b981;
+  --border-focus:    rgba(16, 185, 129, 0.6);
+
+  --primary-50:      #ecfdf5;
+  --primary-100:     #d1fae5;
+  --primary-200:     #a7f3d0;
+  --primary-400:     #34d399;
+  --primary-500:     #10b981;
+  --primary-600:     #059669;
+  --primary-700:     #047857;
+  --primary-glow:    rgba(16, 185, 129, 0.3);
+
+  --cyan-400:        #2dd4bf;
+  --cyan-500:        #14b8a6;
+  --cyan-glow:       rgba(20, 184, 166, 0.2);
+}
+
+[data-theme="royalblue"] {
+  /* Royal Blue SaaS */
+  --bg-app:          #050b18;
+  --bg-sidebar:      #091126;
+  --bg-header:       rgba(9, 17, 38, 0.85);
+  --bg-card:         rgba(13, 25, 52, 0.7);
+  --bg-card-hover:   rgba(19, 36, 74, 0.85);
+  --bg-card-solid:   #0f1e3d;
+  --bg-input:        rgba(7, 14, 30, 0.85);
+  --bg-tertiary:     rgba(255, 255, 255, 0.03);
+
+  --border-subtle:   rgba(96, 165, 250, 0.08);
+  --border-card:     rgba(96, 165, 250, 0.12);
+  --border-hover:    rgba(37, 99, 235, 0.45);
+  --border-active:   #2563eb;
+  --border-focus:    rgba(37, 99, 235, 0.6);
+
+  --primary-50:      #eff6ff;
+  --primary-100:     #dbeafe;
+  --primary-200:     #bfdbfe;
+  --primary-400:     #60a5fa;
+  --primary-500:     #3b82f6;
+  --primary-600:     #2563eb;
+  --primary-700:     #1d4ed8;
+  --primary-glow:    rgba(37, 99, 235, 0.3);
+
+  --cyan-400:        #38bdf8;
+  --cyan-500:        #0284c7;
+  --cyan-glow:       rgba(2, 132, 199, 0.2);
+}
+
+[data-theme="cyberpunk"] {
+  /* Cyberpunk Neon */
+  --bg-app:          #0a0410;
+  --bg-sidebar:      #12081d;
+  --bg-header:       rgba(18, 8, 29, 0.85);
+  --bg-card:         rgba(26, 11, 40, 0.7);
+  --bg-card-hover:   rgba(39, 17, 60, 0.85);
+  --bg-card-solid:   #200d33;
+  --bg-input:        rgba(14, 6, 22, 0.85);
+  --bg-tertiary:     rgba(255, 255, 255, 0.03);
+
+  --border-subtle:   rgba(244, 114, 182, 0.08);
+  --border-card:     rgba(244, 114, 182, 0.14);
+  --border-hover:    rgba(236, 72, 153, 0.45);
+  --border-active:   #ec4899;
+  --border-focus:    rgba(236, 72, 153, 0.6);
+
+  --primary-50:      #fdf2f8;
+  --primary-100:     #fce7f3;
+  --primary-200:     #fbcfe8;
+  --primary-400:     #f472b6;
+  --primary-500:     #ec4899;
+  --primary-600:     #db2777;
+  --primary-700:     #be185d;
+  --primary-glow:    rgba(236, 72, 153, 0.35);
+
+  --cyan-400:        #22d3ee;
+  --cyan-500:        #06b6d4;
+  --cyan-glow:       rgba(6, 182, 212, 0.25);
 }
 
 /* ── Reset & Base ─────────────────────────────────────────────────────────── */
