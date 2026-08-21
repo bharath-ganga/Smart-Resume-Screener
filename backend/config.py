@@ -17,11 +17,16 @@ UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", str(BASE_DIR / "uploads"))
 Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
 
 # CORS origins
-ALLOWED_ORIGINS: list = [
-    "http://localhost:5173",
-    "http://localhost:3000",
-    "http://127.0.0.1:5173",
-]
+raw_origins = os.getenv("ALLOWED_ORIGINS", "")
+if raw_origins:
+    ALLOWED_ORIGINS: list = [o.strip() for o in raw_origins.split(",") if o.strip()]
+else:
+    ALLOWED_ORIGINS: list = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173",
+        "https://smart-resume-screener.vercel.app",
+    ]
 
 # Shortlisting defaults
 DEFAULT_SHORTLIST_THRESHOLD: int = 6  # score >= 6 → shortlisted

@@ -194,7 +194,46 @@ npm install
 npm run dev
 ```
 
-Frontend available at: **http://localhost:5173**
+Frontend available at: **http://localhost:8000** (or **http://localhost:5173**)
+
+---
+
+## 🌐 Production Deployment Guide
+
+### 1. Deploy Backend on Render (FastAPI)
+
+1. Sign up / Log in to [Render](https://render.com).
+2. Click **New +** → **Web Service** (or **Blueprint**).
+3. Connect your GitHub repository: `bharath-ganga/Smart-Resume-Screener`.
+4. Configure the Web Service settings:
+   - **Name:** `smart-resume-screener-api`
+   - **Root Directory:** `backend`
+   - **Environment:** `Python 3`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+5. Under **Environment Variables**, add:
+   - `GEMINI_API_KEY`: `your_google_gemini_api_key`
+   - `ALLOWED_ORIGINS`: `*` (or your Vercel frontend URL)
+   - `PYTHON_VERSION`: `3.11.9`
+6. Click **Deploy Web Service**.
+7. Copy your backend service URL (e.g. `https://smart-resume-screener-api.onrender.com`).
+
+---
+
+### 2. Deploy Frontend on Vercel (React + Vite)
+
+1. Sign up / Log in to [Vercel](https://vercel.com).
+2. Click **Add New...** → **Project**.
+3. Import your GitHub repository: `bharath-ganga/Smart-Resume-Screener`.
+4. In the Project Configuration:
+   - **Framework Preset:** `Vite`
+   - **Root Directory:** Click Edit and select `frontend`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+5. Under **Environment Variables**, add:
+   - `VITE_API_URL`: `https://your-render-backend-url.onrender.com` (from Step 1)
+6. Click **Deploy**.
+7. Your app is live at `https://your-project.vercel.app`!
 
 ---
 
@@ -264,7 +303,7 @@ Smart-Resume-Screener/
 | AI/LLM | Google Gemini 1.5 Flash |
 | Database | SQLite (via aiosqlite) |
 | PDF Parsing | pdfminer3 |
-| Styling | Vanilla CSS (dark glassmorphism) |
+| Styling | Vanilla CSS (Solid Black & White AI Developer UI) |
 
 ---
 

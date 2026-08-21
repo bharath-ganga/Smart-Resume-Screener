@@ -1,8 +1,9 @@
-fastapi
-uvicorn[standard]
-python-multipart
-aiosqlite
-pdfminer3
-google-generativeai
-python-dotenv
-pydantic
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+gunicorn>=23.0.0
+python-multipart>=0.0.18
+aiosqlite>=0.20.0
+pdfminer3>=2018.12.3.0
+google-generativeai>=0.8.0
+python-dotenv>=1.0.0
+pydantic>=2.10.0
