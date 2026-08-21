@@ -1,9 +1,74 @@
-/* ── Smart Resume Screener — Executive Design System ────────────────────────── */
-
-/* ── Typography & Variables ────────────────────────────────────────────────── */
 :root,
+[data-theme="monochrome"],
+[data-theme="blackwhite"] {
+  /* Minimalist Black & White (Default / Vercel Pro) */
+  --bg-app:          #000000;
+  --bg-sidebar:      #08080a;
+  --bg-header:       rgba(8, 8, 10, 0.9);
+  --bg-card:         rgba(16, 16, 20, 0.75);
+  --bg-card-hover:   rgba(24, 24, 30, 0.9);
+  --bg-card-solid:   #121216;
+  --bg-input:        rgba(10, 10, 14, 0.9);
+  --bg-tertiary:     rgba(255, 255, 255, 0.04);
+
+  --border-subtle:   rgba(255, 255, 255, 0.08);
+  --border-card:     rgba(255, 255, 255, 0.12);
+  --border-hover:    rgba(255, 255, 255, 0.35);
+  --border-active:   #ffffff;
+  --border-focus:    rgba(255, 255, 255, 0.6);
+
+  --primary-50:      #ffffff;
+  --primary-100:     #fafafa;
+  --primary-200:     #f4f4f5;
+  --primary-400:     #e4e4e7;
+  --primary-500:     #ffffff;
+  --primary-600:     #d4d4d8;
+  --primary-700:     #a1a1aa;
+  --primary-glow:    rgba(255, 255, 255, 0.18);
+
+  --cyan-400:        #e4e4e7;
+  --cyan-500:        #a1a1aa;
+  --cyan-glow:       rgba(255, 255, 255, 0.12);
+
+  --emerald-400:     #4ade80;
+  --emerald-500:     #22c55e;
+  --emerald-glow:    rgba(34, 197, 94, 0.2);
+  --emerald-bg:      rgba(34, 197, 94, 0.12);
+
+  --amber-400:       #fbbf24;
+  --amber-500:       #f59e0b;
+  --amber-glow:      rgba(245, 158, 11, 0.2);
+  --amber-bg:        rgba(245, 158, 11, 0.12);
+
+  --rose-400:        #f87171;
+  --rose-500:        #ef4444;
+  --rose-glow:       rgba(239, 68, 68, 0.2);
+  --rose-bg:         rgba(239, 68, 68, 0.12);
+
+  --text-primary:    #ffffff;
+  --text-secondary:  #a1a1aa;
+  --text-muted:      #71717a;
+  --text-dim:        #52525b;
+
+  --shadow-sm:       0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-md:       0 4px 16px -2px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg:       0 12px 32px -4px rgba(0, 0, 0, 0.8), 0 4px 12px -2px rgba(0, 0, 0, 0.6);
+  --shadow-glow:     0 0 24px -2px rgba(255, 255, 255, 0.1);
+  --shadow-glow-cyan: 0 0 24px -2px rgba(255, 255, 255, 0.08);
+
+  --radius-xs:       4px;
+  --radius-sm:       8px;
+  --radius-md:       12px;
+  --radius-lg:       16px;
+  --radius-xl:       20px;
+  --radius-full:     9999px;
+
+  --transition:      all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 [data-theme="midnight"] {
-  /* Midnight Indigo (Default) */
+  /* Midnight Indigo */
   --bg-app:          #080c14;
   --bg-sidebar:      #0c121e;
   --bg-header:       rgba(12, 18, 30, 0.85);
@@ -51,22 +116,6 @@
   --text-secondary:  #94a3b8;
   --text-muted:      #64748b;
   --text-dim:        #475569;
-
-  --shadow-sm:       0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md:       0 4px 16px -2px rgba(0, 0, 0, 0.3), 0 2px 6px -2px rgba(0, 0, 0, 0.2);
-  --shadow-lg:       0 12px 32px -4px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
-  --shadow-glow:     0 0 24px -2px var(--primary-glow);
-  --shadow-glow-cyan: 0 0 24px -2px var(--cyan-glow);
-
-  --radius-xs:       4px;
-  --radius-sm:       8px;
-  --radius-md:       12px;
-  --radius-lg:       16px;
-  --radius-xl:       20px;
-  --radius-full:     9999px;
-
-  --transition:      all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="emerald"] {
@@ -686,6 +735,64 @@ body {
   color: #ffffff;
   box-shadow: 0 2px 10px var(--primary-glow);
   border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Monochrome & Black/White Theme High-Contrast Overrides */
+[data-theme="monochrome"] .btn-primary,
+[data-theme="blackwhite"] .btn-primary,
+:root:not([data-theme]) .btn-primary {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.25) !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="monochrome"] .btn-primary:hover:not(:disabled),
+[data-theme="blackwhite"] .btn-primary:hover:not(:disabled),
+:root:not([data-theme]) .btn-primary:hover:not(:disabled) {
+  background: #e4e4e7 !important;
+  color: #000000 !important;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.4) !important;
+}
+
+[data-theme="monochrome"] .logo-badge,
+[data-theme="blackwhite"] .logo-badge,
+:root:not([data-theme]) .logo-badge {
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-theme="monochrome"] .hero-banner,
+[data-theme="blackwhite"] .hero-banner,
+:root:not([data-theme]) .hero-banner {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.03) !important;
+}
+
+[data-theme="monochrome"] .hero-badge,
+[data-theme="blackwhite"] .hero-badge,
+:root:not([data-theme]) .hero-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="monochrome"] .nav-link.active,
+[data-theme="blackwhite"] .nav-link.active,
+:root:not([data-theme]) .nav-link.active {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-theme="monochrome"] .nav-link.active::before,
+[data-theme="blackwhite"] .nav-link.active::before,
+:root:not([data-theme]) .nav-link.active::before {
+  background: #ffffff !important;
+  box-shadow: 0 0 8px #ffffff !important;
 }
 
 .btn-primary:hover:not(:disabled) {

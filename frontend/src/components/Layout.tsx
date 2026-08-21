@@ -22,10 +22,10 @@ const navItems = [
 ];
 
 const THEMES = [
-  { id: 'midnight',  name: 'Midnight Indigo', short: 'Indigo', color: '#818cf8' },
-  { id: 'emerald',   name: 'Emerald Fintech', short: 'Emerald', color: '#34d399' },
-  { id: 'royalblue', name: 'Royal Blue',      short: 'Royal',   color: '#60a5fa' },
-  { id: 'cyberpunk', name: 'Cyberpunk Neon',  short: 'Neon',    color: '#f472b6' },
+  { id: 'monochrome', name: 'Monochrome (Black & White)', short: 'B&W', color: '#ffffff' },
+  { id: 'midnight',   name: 'Midnight Indigo',            short: 'Indigo', color: '#818cf8' },
+  { id: 'emerald',    name: 'Emerald Fintech',            short: 'Emerald', color: '#34d399' },
+  { id: 'royalblue',  name: 'Royal Blue',                 short: 'Royal',   color: '#60a5fa' },
 ];
 
 export default function Layout() {
@@ -33,7 +33,7 @@ export default function Layout() {
   const navigate = useNavigate();
 
   const [theme, setTheme] = useState<string>(() => {
-    return localStorage.getItem('app-theme') || 'midnight';
+    return localStorage.getItem('app-theme') || 'monochrome';
   });
   const [showThemeMenu, setShowThemeMenu] = useState(false);
 
