@@ -135,16 +135,15 @@ export default function Layout() {
               <button
                 className="btn btn-secondary btn-sm"
                 onClick={() => setShowThemeMenu(v => !v)}
-                style={{ gap: 6 }}
+                style={{ gap: 6, fontFamily: 'JetBrains Mono, monospace' }}
                 title="Change Color Theme"
               >
                 <div
                   style={{
-                    width: 12,
-                    height: 12,
-                    borderRadius: '50%',
+                    width: 10,
+                    height: 10,
                     background: currentThemeObj.color,
-                    boxShadow: `0 0 6px ${currentThemeObj.color}`
+                    border: '1px solid #ffffff'
                   }}
                 />
                 <Palette size={14} />
@@ -161,21 +160,19 @@ export default function Layout() {
                     style={{
                       position: 'absolute',
                       right: 0,
-                      top: 'calc(100% + 8px)',
-                      background: 'var(--bg-card-solid)',
-                      border: '1px solid var(--border-hover)',
-                      borderRadius: 'var(--radius-md)',
-                      padding: '8px',
-                      width: 200,
-                      boxShadow: 'var(--shadow-lg)',
+                      top: 'calc(100% + 4px)',
+                      background: '#0d0d10',
+                      border: '1px solid #3f3f46',
+                      padding: '4px',
+                      width: 220,
                       zIndex: 999,
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: 4
+                      gap: 2
                     }}
                   >
-                    <div style={{ padding: '4px 8px', fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                      Select Theme
+                    <div style={{ padding: '6px 8px', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', fontFamily: 'JetBrains Mono, monospace' }}>
+                      // SELECT THEME
                     </div>
                     {THEMES.map(t => (
                       <button
@@ -189,28 +186,27 @@ export default function Layout() {
                           alignItems: 'center',
                           gap: 10,
                           padding: '8px 10px',
-                          borderRadius: 'var(--radius-sm)',
-                          background: theme === t.id ? 'rgba(255,255,255,0.08)' : 'transparent',
-                          border: 'none',
+                          background: theme === t.id ? '#18181e' : 'transparent',
+                          border: theme === t.id ? '1px solid #3f3f46' : '1px solid transparent',
                           color: theme === t.id ? '#fff' : 'var(--text-secondary)',
                           cursor: 'pointer',
                           textAlign: 'left',
-                          fontSize: 13,
-                          fontWeight: theme === t.id ? 600 : 500,
+                          fontSize: 12.5,
+                          fontWeight: theme === t.id ? 700 : 500,
+                          fontFamily: 'Inter, sans-serif',
                           transition: 'var(--transition)'
                         }}
                       >
                         <div
                           style={{
-                            width: 12,
-                            height: 12,
-                            borderRadius: '50%',
+                            width: 10,
+                            height: 10,
                             background: t.color,
-                            boxShadow: `0 0 6px ${t.color}`
+                            border: '1px solid #52525b'
                           }}
                         />
                         <span style={{ flex: 1 }}>{t.name}</span>
-                        {theme === t.id && <Check size={14} style={{ color: t.color }} />}
+                        {theme === t.id && <Check size={14} style={{ color: '#ffffff' }} />}
                       </button>
                     ))}
                   </div>

@@ -390,9 +390,8 @@ export default function Screener() {
                       alignItems: 'center',
                       gap: 10,
                       padding: '8px 12px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: isSelected ? 'rgba(99, 102, 241, 0.12)' : 'var(--bg-tertiary)',
-                      border: `1px solid ${isSelected ? 'rgba(99, 102, 241, 0.3)' : 'var(--border-subtle)'}`,
+                      background: isSelected ? '#18181e' : '#0d0d10',
+                      border: `1px solid ${isSelected ? '#ffffff' : '#27272a'}`,
                       cursor: 'pointer',
                       transition: 'var(--transition)'
                     }}
@@ -518,14 +517,14 @@ export default function Screener() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          width: 26,
-                          height: 26,
-                          borderRadius: '50%',
-                          fontSize: 12,
+                          width: 24,
+                          height: 24,
+                          fontSize: 11,
                           fontWeight: 800,
-                          background: idx === 0 ? 'rgba(245, 158, 11, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                          color: idx === 0 ? 'var(--amber-400)' : 'var(--text-secondary)',
-                          border: `1px solid ${idx === 0 ? 'rgba(245, 158, 11, 0.4)' : 'var(--border-subtle)'}`
+                          background: idx === 0 ? '#451a03' : '#141418',
+                          color: idx === 0 ? '#fbbf24' : 'var(--text-secondary)',
+                          border: `1px solid ${idx === 0 ? '#f59e0b' : '#27272a'}`,
+                          fontFamily: 'JetBrains Mono, monospace'
                         }}
                       >
                         #{idx + 1}

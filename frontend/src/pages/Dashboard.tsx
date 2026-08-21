@@ -174,18 +174,18 @@ export default function Dashboard() {
                 >
                   <div
                     style={{
-                      width: 40,
-                      height: 40,
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(6, 182, 212, 0.2))',
-                      border: '1px solid rgba(99, 102, 241, 0.3)',
+                      width: 36,
+                      height: 36,
+                      background: '#18181e',
+                      border: '1px solid #3f3f46',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: 'var(--primary-300)',
-                      fontSize: 15,
+                      color: '#ffffff',
+                      fontSize: 14,
                       fontWeight: 800,
-                      flexShrink: 0
+                      flexShrink: 0,
+                      fontFamily: 'JetBrains Mono, monospace'
                     }}
                   >
                     {(c.name || c.filename)?.[0]?.toUpperCase() || '?'}

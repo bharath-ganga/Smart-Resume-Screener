@@ -133,18 +133,18 @@ export default function Candidates() {
                     <div className="flex items-center gap-4">
                       <div
                         style={{
-                          width: 50,
-                          height: 50,
-                          borderRadius: 'var(--radius-md)',
-                          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.25))',
-                          border: '1px solid rgba(99, 102, 241, 0.35)',
+                          width: 44,
+                          height: 44,
+                          background: '#18181e',
+                          border: '1px solid #3f3f46',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: 20,
+                          fontSize: 18,
                           fontWeight: 800,
-                          color: 'var(--primary-300)',
-                          flexShrink: 0
+                          color: '#ffffff',
+                          flexShrink: 0,
+                          fontFamily: 'JetBrains Mono, monospace'
                         }}
                       >
                         {(c.name || c.filename)?.[0]?.toUpperCase() || '?'}

@@ -113,10 +113,9 @@ export default function CandidateDetail({ result, candidate, onClose }: Props) {
           <div
             className="flex items-center gap-6 mb-4"
             style={{
-              padding: 22,
-              borderRadius: 'var(--radius-lg)',
-              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.08))',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
+              padding: 20,
+              background: '#111114',
+              border: '1px solid #27272a',
             }}
           >
             <ScoreRing score={result.score} />
@@ -128,7 +127,7 @@ export default function CandidateDetail({ result, candidate, onClose }: Props) {
                 </span>
                 {result.skills_match_percentage != null && (
                   <span className="badge badge-cyan">
-                    {result.skills_match_percentage}% Skills Match
+                    {result.skills_match_percentage}% Match
                   </span>
                 )}
               </div>
@@ -156,20 +155,19 @@ export default function CandidateDetail({ result, candidate, onClose }: Props) {
             <div
               style={{
                 padding: 16,
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(16, 185, 129, 0.06)',
-                border: '1px solid rgba(16, 185, 129, 0.2)'
+                background: '#052e16',
+                border: '1px solid #166534'
               }}
             >
-              <div className="section-heading" style={{ fontSize: 13.5, color: 'var(--emerald-400)', marginBottom: 12 }}>
-                <TrendingUp size={15} />
-                <span>Identified Strengths</span>
+              <div className="section-heading" style={{ fontSize: 12.5, color: '#4ade80', marginBottom: 12 }}>
+                <TrendingUp size={14} />
+                <span>// STRENGTHS</span>
               </div>
               {result.strengths && result.strengths.length > 0 ? (
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {result.strengths.map((s, i) => (
-                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, color: 'var(--text-secondary)' }}>
-                      <CheckCircle size={14} style={{ color: 'var(--emerald-400)', marginTop: 2, flexShrink: 0 }} />
+                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, color: '#e4e4e7' }}>
+                      <CheckCircle size={14} style={{ color: '#4ade80', marginTop: 2, flexShrink: 0 }} />
                       <span>{s}</span>
                     </li>
                   ))}
@@ -183,20 +181,19 @@ export default function CandidateDetail({ result, candidate, onClose }: Props) {
             <div
               style={{
                 padding: 16,
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(244, 63, 94, 0.06)',
-                border: '1px solid rgba(244, 63, 94, 0.2)'
+                background: '#450a0a',
+                border: '1px solid #991b1b'
               }}
             >
-              <div className="section-heading" style={{ fontSize: 13.5, color: 'var(--rose-400)', marginBottom: 12 }}>
-                <TrendingDown size={15} />
-                <span>Identified Gaps &amp; Risks</span>
+              <div className="section-heading" style={{ fontSize: 12.5, color: '#f87171', marginBottom: 12 }}>
+                <TrendingDown size={14} />
+                <span>// GAPS & RISKS</span>
               </div>
               {result.gaps && result.gaps.length > 0 ? (
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {result.gaps.map((g, i) => (
-                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, color: 'var(--text-secondary)' }}>
-                      <XCircle size={14} style={{ color: 'var(--rose-400)', marginTop: 2, flexShrink: 0 }} />
+                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, color: '#e4e4e7' }}>
+                      <XCircle size={14} style={{ color: '#f87171', marginTop: 2, flexShrink: 0 }} />
                       <span>{g}</span>
                     </li>
                   ))}
