@@ -1,0 +1,265 @@
+# 🧠 Smart Resume Screener
+
+> AI-powered resume parsing and job matching using **Google Gemini**, **FastAPI**, **React + Vite**, and **SQLite**.
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.111-green?logo=fastapi)
+![React](https://img.shields.io/badge/React-18-blue?logo=react)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-orange?logo=google)
+![SQLite](https://img.shields.io/badge/SQLite-DB-lightgrey?logo=sqlite)
+
+</div>
+
+---
+
+## 📋 Table of Contents
+
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [LLM Prompts](#-llm-prompts)
+- [Quick Start](#-quick-start)
+- [API Reference](#-api-reference)
+- [Project Structure](#-project-structure)
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 📄 **PDF / TXT Parsing** | Upload bulk resumes via drag-and-drop |
+| 🤖 **Gemini Extraction** | Structured JSON: name, email, phone, skills, experience, education |
+| 🎯 **Match Scoring** | 1–10 score with detailed justification per candidate |
+| ✅ **Auto Shortlisting** | Configurable threshold (default ≥ 6/10) |
+| 📊 **Ranked Dashboard** | Sortable, filterable results table with score gauges |
+| 💾 **SQLite Storage** | All candidates & screenings persisted |
+| 📥 **CSV Export** | One-click export of screening results |
+
+---
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────┐        ┌────────────────────────────┐
+│   React + Vite Frontend         │◄──────►│   FastAPI Backend          │
+│   (Port 5173)                   │  HTTP  │   (Port 8000)              │
+│                                 │        │                            │
+│  • Dashboard Overview           │        │  POST /api/upload-resume   │
+│  • Job Description Input        │        │  POST /api/job-description │
+│  • Bulk Resume Uploader         │        │  GET  /api/candidates      │
+│  • Screening Workflow           │        │  POST /api/screen          │
+│  • Ranked Results + Modal       │        │  GET  /api/stats           │
+└─────────────────────────────────┘        └────────────┬───────────────┘
+                                                        │
+                              ┌─────────────────────────┼───────────────┐
+                              │                         │               │
+                     ┌────────▼──────┐       ┌──────────▼──────┐  ┌────▼────┐
+                     │  pdfminer3    │       │ Google Gemini   │  │ SQLite  │
+                     │  PDF Parser   │       │ gemini-1.5-flash│  │   DB    │
+                     └───────────────┘       └─────────────────┘  └─────────┘
+```
+
+---
+
+## 🤖 LLM Prompts
+
+### Prompt 1 — Structured Resume Extraction
+
+Used to extract structured data from raw resume text.
+
+```
+You are a professional resume parser. Extract structured information from the resume text below 
+and return it as valid JSON only — no explanation, no markdown fences.
+
+Return EXACTLY this JSON structure:
+{
+  "name": "full name or null",
+  "email": "email or null",
+  "phone": "phone number or null",
+  "skills": ["skill1", "skill2"],
+  "experience": [
+    {
+      "company": "company name",
+      "role": "job title",
+      "duration": "e.g. Jan 2021 - Mar 2023",
+      "description": "brief description of responsibilities"
+    }
+  ],
+  "education": [
+    {
+      "degree": "degree name",
+      "institution": "university/college",
+      "year": "graduation year or period"
+    }
+  ],
+  "total_experience_years": 3.5
+}
+
+Resume Text: {resume_text}
+```
+
+### Prompt 2 — Candidate Match Scoring
+
+Used to score candidate fit against a job description on a 1–10 scale.
+
+```
+You are an expert technical recruiter performing a structured candidate evaluation.
+
+Job Description: {job_description}
+
+Candidate Resume:
+  Name: {name}
+  Skills: {skills}
+  Experience: {experience}
+  Education: {education}
+  Total Experience: {total_experience_years} years
+
+Evaluate this candidate against the job description and return ONLY valid JSON:
+{
+  "score": <integer 1-10>,
+  "summary": "2-3 sentence overall assessment",
+  "strengths": ["strength 1", "strength 2", "strength 3"],
+  "gaps": ["gap 1", "gap 2"],
+  "skills_match_percentage": <integer 0-100>,
+  "recommendation": "Strongly Recommend | Recommend | Maybe | Not Recommended"
+}
+
+Scoring guide:
+  9-10: Exceptional match, almost all requirements met
+  7-8:  Strong match, most requirements met
+  5-6:  Moderate match, some key requirements missing
+  3-4:  Weak match, significant gaps
+  1-2:  Poor match, fundamentally misaligned
+```
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js 18+
+- Google Gemini API Key → [Get it free here](https://aistudio.google.com/app/apikey)
+
+### 1. Clone
+
+```bash
+git clone https://github.com/bharath-ganga/Smart-Resume-Screener.git
+cd Smart-Resume-Screener
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+
+# Create virtual environment
+python -m venv venv
+venv\Scripts\activate    # Windows
+# source venv/bin/activate  # Linux/Mac
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure environment
+copy .env.example .env    # Windows
+# cp .env.example .env    # Linux/Mac
+
+# Edit .env and add your Gemini API key:
+# GEMINI_API_KEY=your_api_key_here
+
+# Start the API server
+uvicorn main:app --reload --port 8000
+```
+
+API docs available at: **http://localhost:8000/docs**
+
+### 3. Frontend Setup
+
+```bash
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+```
+
+Frontend available at: **http://localhost:5173**
+
+---
+
+## 📡 API Reference
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/upload-resume` | Upload & parse a PDF/TXT resume |
+| `GET`  | `/api/candidates` | List all parsed candidates |
+| `GET`  | `/api/candidate/{id}` | Get single candidate |
+| `DELETE` | `/api/candidate/{id}` | Delete candidate |
+| `POST` | `/api/job-description` | Create job description |
+| `GET`  | `/api/job-descriptions` | List all job descriptions |
+| `DELETE` | `/api/job-description/{id}` | Delete job description |
+| `POST` | `/api/screen` | Screen candidates against a job |
+| `GET`  | `/api/screenings/{job_id}` | Get screening history |
+| `GET`  | `/api/stats` | Dashboard statistics |
+
+---
+
+## 📁 Project Structure
+
+```
+AI-Resume-Analyzer/
+├── backend/                   # FastAPI Python backend
+│   ├── main.py               # App entry point
+│   ├── config.py             # Environment config
+│   ├── database.py           # SQLite setup
+│   ├── models.py             # Pydantic models
+│   ├── requirements.txt      # Python dependencies
+│   ├── services/
+│   │   ├── parser.py         # PDF/TXT text extraction
+│   │   └── gemini_service.py # Gemini AI integration
+│   └── routers/
+│       ├── resumes.py        # Resume upload endpoints
+│       ├── jobs.py           # Job description endpoints
+│       └── screening.py      # Scoring & shortlisting
+│
+├── frontend/                  # React + Vite frontend
+│   └── src/
+│       ├── api/index.ts      # Typed API service layer
+│       ├── pages/
+│       │   ├── Dashboard.tsx # Stats overview
+│       │   ├── Screener.tsx  # Core screening workflow
+│       │   ├── Candidates.tsx# Candidate database
+│       │   └── Jobs.tsx      # Job descriptions
+│       ├── components/
+│       │   ├── Layout.tsx    # Sidebar navigation
+│       │   ├── ResumeUploader.tsx
+│       │   └── CandidateDetail.tsx
+│       └── index.css         # Design system
+│
+├── App/                       # Original Streamlit app (preserved)
+│   └── App.py
+│
+└── .env.example               # Environment variable template
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 18, Vite, TypeScript |
+| Backend | Python, FastAPI |
+| AI/LLM | Google Gemini 1.5 Flash |
+| Database | SQLite (via aiosqlite) |
+| PDF Parsing | pdfminer3 |
+| Styling | Vanilla CSS (dark glassmorphism) |
+
+---
+

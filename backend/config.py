@@ -1,0 +1,27 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent
+
+# Gemini API
+GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+
+# Database
+DATABASE_URL: str = os.getenv("DATABASE_URL", str(BASE_DIR / "resume_screener.db"))
+
+# Upload directory
+UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", str(BASE_DIR / "uploads"))
+Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
+
+# CORS origins
+ALLOWED_ORIGINS: list = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:5173",
+]
+
+# Shortlisting defaults
+DEFAULT_SHORTLIST_THRESHOLD: int = 6  # score >= 6 → shortlisted
