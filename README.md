@@ -9,6 +9,8 @@
 ![React](https://img.shields.io/badge/React-18-blue?logo=react)
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-orange?logo=google)
 ![SQLite](https://img.shields.io/badge/SQLite-DB-lightgrey?logo=sqlite)
+[![Author](https://img.shields.io/badge/Author-Bharath%20Ganga-blue.svg)](https://github.com/bharath-ganga)
+[![GitHub](https://img.shields.io/badge/GitHub-Smart--Resume--Screener-black?logo=github)](https://github.com/bharath-ganga/Smart-Resume-Screener)
 
 </div>
 
@@ -22,6 +24,9 @@
 - [Quick Start](#-quick-start)
 - [API Reference](#-api-reference)
 - [Project Structure](#-project-structure)
+- [Tech Stack](#️-tech-stack)
+- [Author](#-author)
+- [License](#-license)
 
 ---
 
@@ -213,7 +218,7 @@ Frontend available at: **http://localhost:5173**
 ## 📁 Project Structure
 
 ```
-AI-Resume-Analyzer/
+Smart-Resume-Screener/
 ├── backend/                   # FastAPI Python backend
 │   ├── main.py               # App entry point
 │   ├── config.py             # Environment config
@@ -263,6 +268,16 @@ AI-Resume-Analyzer/
 
 ---
 
+## 👤 Author
+
+**Bharath Ganga**
+- **GitHub:** [@bharath-ganga](https://github.com/bharath-ganga)
+- **Repository:** [Smart-Resume-Screener](https://github.com/bharath-ganga/Smart-Resume-Screener)
+- **Email:** bharathganga7@gmail.com
+
+---
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
