@@ -1,0 +1,27 @@
+KAVITA DESAI
+Machine Learning & Data Scientist
+Mumbai, India | kavita.desai.ai@email.com | +91 98666 77889
+GitHub: github.com/kavitadesai-ml
+
+SUMMARY
+Data Scientist and Machine Learning Engineer with 3 years of experience developing predictive models, NLP pipelines, and data analytics dashboards using Python, PyTorch, Scikit-Learn, and FastAPI.
+
+SKILLS
+• Languages: Python, R, SQL, C++
+• ML & AI: PyTorch, TensorFlow, Scikit-Learn, Pandas, NumPy, Hugging Face Transformers
+• Data Engineering: Apache Spark, SQL, Airflow, ETL pipelines
+• Backend: FastAPI, Flask (for model serving)
+• Tools: Jupyter, Git, Docker, AWS SageMaker
+
+EXPERIENCE
+Machine Learning Engineer | DataVision Analytics | Mumbai, India | 2022 – Present
+• Developed and deployed customer churn prediction models using Scikit-Learn and XGBoost.
+• Built NLP information extraction pipelines for parsing unstructured documents.
+• Served ML model inference endpoints via FastAPI microservices.
+
+Data Analyst | Mu Sigma | Bangalore, India | 2021 – 2022
+• Performed exploratory data analysis (EDA) and built BI dashboards in Tableau.
+
+EDUCATION
+M.S. in Data Science | IIT Bombay (2019 – 2021)
+B.Tech in Computer Science | Mumbai University (2015 – 2019)

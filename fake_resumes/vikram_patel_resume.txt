@@ -1,0 +1,25 @@
+VIKRAM PATEL
+Full Stack Developer
+Pune, India | vikram.patel.code@email.com | +91 98444 55667
+GitHub: github.com/vikrampatel-dev
+
+SUMMARY
+Full Stack Web Developer with 2 years of experience in JavaScript technologies (MERN stack). Built several client-facing applications with React, Node.js, Express, and MongoDB. Eager to solve challenging problems and write clean, scalable code.
+
+SKILLS
+• Languages: JavaScript, HTML, CSS, SQL basics
+• Technologies: Node.js, Express.js, React.js, MongoDB, REST APIs
+• Tools: Git, GitHub, Postman, VS Code, npm
+• Methodology: Agile development, Bug fixing, Code reviews
+
+EXPERIENCE
+Full Stack Developer | CodeWave Technologies | Pune, India | 2023 – Present
+• Developed web features using React on the frontend and Node.js/Express on the backend.
+• Built REST APIs and connected them to MongoDB database schemas.
+• Fixed critical bugs, participated in sprint planning, and managed code versions via Git.
+
+Associate Developer | WebSphere Labs | Pune, India | 2022 – 2023
+• Assisted in frontend component development and API integrations for e-commerce clients.
+
+EDUCATION
+Bachelor of Engineering in Computer Engineering | Pune University (2018 – 2022)

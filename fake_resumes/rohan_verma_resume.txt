@@ -1,0 +1,27 @@
+ROHAN VERMA
+Frontend Specialist & UI Engineer
+Bangalore, India | rohan.verma.ui@email.com | +91 98222 33445
+Portfolio: rohanverma.dev | GitHub: github.com/rohan-frontend
+
+SUMMARY
+Frontend Engineer with 3 years of specialized experience building interactive, highly responsive, and accessible web interfaces with React, Svelte, and TypeScript. Passionate about component libraries, CSS architecture, micro-animations, and unit testing with Jest and Cypress.
+
+SKILLS
+• Languages: TypeScript, JavaScript, HTML5, CSS3, SCSS
+• Frontend Frameworks: React.js, Svelte, Next.js, Vue.js, TailwindCSS
+• Testing: Jest, React Testing Library, Cypress, TDD
+• Tools & Versioning: Git, GitHub, Vite, Webpack, Figma to Code, Storybook, Postman
+• Backend knowledge: Basic Node.js, REST API consumption, JSON
+
+EXPERIENCE
+Frontend Developer | PixelCraft Studios | Bangalore, India | 2022 – Present
+• Built modular design system and reusable component library in React and Svelte used across 4 client products.
+• Improved Lighthouse performance score from 68 to 96 by optimizing bundle size, lazy loading, and asset caching.
+• Wrote comprehensive unit tests using Jest and React Testing Library for 100+ UI components.
+• Collaborated with backend teams to consume Node.js RESTful APIs and handle complex state.
+
+Junior Web Developer | Creativo Digital | Hyderabad, India | 2021 – 2022
+• Developed responsive landing pages and web applications using HTML, CSS, JavaScript, and React.
+
+EDUCATION
+B.E. in Information Technology | PES University, Bangalore (2017 – 2021) | CGPA: 8.1/10

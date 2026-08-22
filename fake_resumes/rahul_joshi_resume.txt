@@ -1,0 +1,24 @@
+RAHUL JOSHI
+Junior Web Developer
+Delhi, India | rahul.joshi.dev@email.com | +91 98000 11223
+GitHub: github.com/rahuljoshi-web
+
+SUMMARY
+Enthusiastic Junior Web Developer and recent graduate with strong foundational knowledge in HTML, CSS, JavaScript, and introductory React.js. Completed multiple bootcamp projects and eager to grow as a full-stack engineer.
+
+SKILLS
+• Languages: HTML5, CSS3, JavaScript (ES6), Basic SQL
+• Libraries & Tools: React.js (Beginner), Bootstrap, Git, GitHub, VS Code, npm
+• Soft Skills: Quick Learner, Problem Solving, Team Player, Communication
+
+PROJECTS & EXPERIENCE
+Frontend Intern | WebSpark Solutions | Delhi, India | Jan 2024 – Jun 2024
+• Created responsive web pages using HTML5, CSS3, and JavaScript.
+• Built simple React components for a portfolio showcase website.
+• Used Git for version control and basic branch management.
+
+Personal Project: TaskManager Web App (2024)
+• Built a React task tracker application with local storage persistence.
+
+EDUCATION
+B.Sc. in Computer Science | Delhi University (2020 – 2023) | 75%

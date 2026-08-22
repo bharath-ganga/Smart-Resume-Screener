@@ -1,0 +1,26 @@
+SAMEER KHAN
+QA & Test Automation Engineer
+Bangalore, India | sameer.khan.qa@email.com | +91 98999 00112
+LinkedIn: linkedin.com/in/sameerkhan-qa
+
+SUMMARY
+Quality Assurance Engineer with 3.5 years of experience in test automation frameworks, API testing, performance benchmarking, and regression testing for web applications using Cypress, Playwright, Jest, and Postman.
+
+SKILLS
+• Test Automation: Cypress, Playwright, Selenium WebDriver, Jest, Mocha
+• API & Performance: Postman, Newman, JMeter, k6 load testing, REST API validation
+• Methodologies: Test-Driven Development (TDD), BDD (Cucumber), Agile QA
+• Languages & Tools: JavaScript, Python, SQL, Git, GitHub Actions, JIRA, TestRail
+
+EXPERIENCE
+Senior QA Automation Engineer | TestRig Technologies | Bangalore, India | 2022 – Present
+• Built automated regression test suites in Cypress and Playwright, reducing release cycles by 50%.
+• Automated REST API functional and load tests using Postman collections and JMeter.
+• Partnered with developers to implement unit testing standards and TDD pipelines.
+
+QA Engineer | Qualitrix Solutions | Bangalore, India | 2020 – 2022
+• Executed manual and automated test cases for fintech web portals.
+• Reported bug lifecycles in JIRA and verified database integrity using SQL queries.
+
+EDUCATION
+B.E. in Electronics & Communication | VTU, Belgaum (2016 – 2020)

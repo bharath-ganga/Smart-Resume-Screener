@@ -1,0 +1,32 @@
+PRIYA SHARMA
+Senior Full Stack Engineer
+Bangalore, India | priya.sharma.tech@email.com | +91 98111 22334
+LinkedIn: linkedin.com/in/priyasharma-dev | GitHub: github.com/priyasharma-eng
+
+SUMMARY
+Senior Full Stack Engineer with 4.5 years of experience architecting and building high-traffic web applications using Node.js, Express, React, and Svelte. Deep experience in relational (MySQL) and NoSQL (MongoDB) databases, API performance benchmarking, microservices, and Test-Driven Development (TDD) using Jest. Proven track record leading agile feature deliveries in high-growth fintech and SaaS platforms.
+
+SKILLS
+• Languages: JavaScript (ES6+), TypeScript, SQL, Python, HTML5, CSS3
+• Frontend: React.js, Svelte, Next.js, Redux Toolkit, Responsive Web Design, Webpack, Vite
+• Backend & APIs: Node.js, Express.js, REST APIs, GraphQL, Microservices architecture
+• Databases & Caching: MySQL, MongoDB, Redis, PostgreSQL, Query Optimization & Indexing
+• Testing & QA: Jest, React Testing Library, Mocha, Chai, TDD, End-to-End Testing
+• Tools & Cloud: Git, GitHub, Docker, Kubernetes, AWS (EC2, S3), Postman, CI/CD pipelines
+• Core Concepts: Data Structures & Algorithms, Performance Benchmarking, API Security, Agile/Scrum
+
+EXPERIENCE
+Lead Full Stack Engineer | FinFlow Technologies | Bangalore, India | 2022 – Present
+• Architected scalable web services handling 2M+ daily transactions using Node.js, Express, and MongoDB.
+• Spearheaded frontend migration to modern Svelte and React micro-frontends, reducing initial page load times by 42%.
+• Designed normalized MySQL database schemas, implemented indexing strategies, and optimized heavy queries.
+• Mentored team of 6 engineers, introduced mandatory Jest unit testing and TDD workflows, achieving 88% code coverage.
+• Integrated robust third-party fintech APIs, payment gateways, and banking webhooks with secure encryption.
+
+Full Stack Developer | CloudMatrix Software | Bangalore, India | 2020 – 2022
+• Developed reusable React components and integrated them with Express/Node.js REST backends.
+• Implemented automated CI/CD pipelines and Dockerized container environments.
+• Collaborated closely with product managers and UI/UX designers in 2-week agile sprints.
+
+EDUCATION
+B.Tech in Computer Science and Engineering | RV College of Engineering, Bangalore (2016 – 2020) | CGPA: 8.9/10

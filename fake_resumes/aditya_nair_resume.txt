@@ -1,0 +1,26 @@
+ADITYA NAIR
+DevOps & Cloud Infrastructure Engineer
+Bangalore, India | aditya.nair.cloud@email.com | +91 98777 88990
+LinkedIn: linkedin.com/in/adityanair-devops
+
+SUMMARY
+DevOps Engineer with 4 years of experience specializing in Cloud Infrastructure, Kubernetes cluster administration, CI/CD automation, Infrastructure as Code (Terraform), and container orchestration across AWS and GCP.
+
+SKILLS
+• Cloud & Infrastructure: AWS, Google Cloud Platform (GCP), Terraform, Ansible
+• Containers & Orchestration: Docker, Kubernetes (EKS, GKE), Helm
+• CI/CD: GitHub Actions, GitLab CI, Jenkins, ArgoCD
+• Monitoring & Logging: Prometheus, Grafana, ELK Stack, Datadog
+• Scripting: Python, Bash, Shell Scripting, Linux administration, Git
+
+EXPERIENCE
+Senior DevOps Engineer | CloudScale Networks | Bangalore, India | 2022 – Present
+• Architected multi-region Kubernetes infrastructure on AWS handling 50M+ requests monthly.
+• Automated infrastructure provisioning using Terraform and Helm charts.
+• Reduced deployment rollback rate by 80% through blue/green deployments in GitHub Actions.
+
+DevOps Engineer | Wipro Technologies | Bangalore, India | 2020 – 2022
+• Maintained build pipelines and Docker registries for 20+ development teams.
+
+EDUCATION
+B.E. in Computer Science | Manipal Institute of Technology (2016 – 2020)

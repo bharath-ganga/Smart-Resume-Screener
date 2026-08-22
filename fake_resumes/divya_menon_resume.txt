@@ -1,0 +1,26 @@
+DIVYA MENON
+Mobile Application Developer (iOS & Flutter)
+Chennai, India | divya.menon.app@email.com | +91 98888 99001
+GitHub: github.com/divyamenon-mobile
+
+SUMMARY
+Mobile App Developer with 3 years of hands-on experience developing native iOS (Swift) and cross-platform (Flutter) mobile applications published on the Apple App Store and Google Play Store.
+
+SKILLS
+• Mobile Frameworks: Flutter (Dart), iOS (Swift, SwiftUI, UIKit)
+• Architecture: BLoC, Provider, MVVM, Clean Architecture
+• Mobile DB: SQLite, Realm, Hive, CoreData
+• APIs & Integrations: REST APIs, Firebase (Auth, Firestore, Cloud Messaging)
+• Tools: Xcode, Android Studio, Git, Fastlane, TestFlight
+
+EXPERIENCE
+Mobile Developer | AppVenture Studio | Chennai, India | 2022 – Present
+• Built and launched 3 production Flutter mobile apps with 200k+ total downloads.
+• Integrated REST APIs, offline caching with Hive, and push notification triggers.
+• Optimized mobile rendering performance to achieve 60fps animations.
+
+Junior iOS Developer | TechMinds Mobile | Chennai, India | 2021 – 2022
+• Developed native iOS UI features in SwiftUI and integrated backend payment endpoints.
+
+EDUCATION
+B.Tech in Information Technology | Anna University, Chennai (2017 – 2021)

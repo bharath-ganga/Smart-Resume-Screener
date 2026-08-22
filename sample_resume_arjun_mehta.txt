@@ -1,0 +1,76 @@
+ARJUN MEHTA
+Full Stack Engineer | Software Developer
+Bangalore, India
+arjun.mehta.dev@email.com | +91 98765 43210
+LinkedIn: linkedin.com/in/arjunmehta-dev | GitHub: github.com/arjunmehta-dev
+
+PROFESSIONAL SUMMARY
+Full Stack Engineer with 2+ years of experience building scalable and responsive web applications using Node.js, React, JavaScript, MySQL, and MongoDB. Strong understanding of frontend application development, REST APIs, unit testing, Git-based development, debugging, performance optimization, and reusable software design. Experienced in working with cross-functional teams to deliver secure, reliable, and user-focused applications.
+
+TECHNICAL SKILLS
+Languages: JavaScript, TypeScript, Python, SQL, HTML, CSS
+Frontend: React.js, Svelte, JavaScript, HTML5, CSS3, Responsive Design
+Backend: Node.js, Express.js, REST APIs
+Databases: MySQL, MongoDB, Redis
+Testing: Jest, React Testing Library, Unit Testing, Test-Driven Development
+Tools: Git, GitHub, Docker, Postman, VS Code
+Concepts: Data Structures & Algorithms, OOP, API Design, Performance Optimization, Debugging, Secure Coding, Agile Development
+
+EXPERIENCE
+Software Engineer | TechNova Solutions
+Bangalore, India | Jul 2024 – Present
+• Developed and maintained scalable full-stack applications using Node.js, React.js, MySQL, and MongoDB.
+• Designed reusable frontend components and implemented responsive user interfaces.
+• Built and integrated RESTful APIs using Node.js and Express.js.
+• Improved application performance by identifying bottlenecks and optimizing API response times and database queries.
+• Implemented unit tests using Jest and React Testing Library to improve application reliability.
+• Participated in code reviews, design discussions, debugging, and technical problem-solving.
+• Used Git and GitHub for version control and collaborative development.
+• Worked closely with product, design, QA, and backend teams to deliver features on schedule.
+
+Software Developer Intern | CodeSphere Technologies
+Hyderabad, India | Jan 2024 – Jun 2024
+• Developed frontend features using React.js and JavaScript.
+• Created reusable UI components and integrated frontend applications with REST APIs.
+• Worked with MySQL databases and wrote SQL queries for application features.
+• Assisted in debugging application issues and improving responsiveness.
+• Wrote unit tests for frontend components and backend services.
+• Collaborated with developers during code reviews and sprint planning.
+
+PROJECTS
+FinBank – Digital Banking Platform
+React.js | Node.js | Express.js | MySQL | MongoDB
+• Developed a full-stack banking application supporting user registration, authentication, account management, and transaction tracking.
+• Built REST APIs using Node.js and Express.js.
+• Developed reusable React components for dashboards and transaction interfaces.
+• Used MySQL for transactional data and MongoDB for flexible application data.
+• Implemented input validation, error handling, and secure API practices.
+• Optimized database queries and API endpoints to improve application responsiveness.
+
+QuickCart – E-Commerce Application
+React.js | Node.js | MongoDB | Jest
+• Built a responsive e-commerce platform with product search, filtering, cart management, and checkout functionality.
+• Created reusable React components and integrated them with Node.js REST APIs.
+• Implemented unit testing using Jest and React Testing Library.
+• Identified and fixed frontend performance issues and unnecessary API calls.
+• Used Git for version control and collaborative development.
+
+EDUCATION
+Bachelor of Technology – Computer Science and Engineering
+VIT University, India
+2020 – 2024 | CGPA: 8.4/10
+
+CERTIFICATIONS
+• Full Stack Web Development – Udemy
+• JavaScript Algorithms and Data Structures – freeCodeCamp
+• React.js Developer Certification – Coursera
+
+ACHIEVEMENTS
+• Solved 300+ programming and data-structure problems.
+• Participated in multiple hackathons and software development projects.
+• Recognized for improving application performance and writing reusable components.
+
+ADDITIONAL INFORMATION
+Work Location: Bangalore
+Availability: Immediate
+Languages: English, Hindi

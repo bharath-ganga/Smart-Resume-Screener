@@ -1,0 +1,28 @@
+ANANYA IYER
+Backend & Database Systems Engineer
+Bangalore, India | ananya.iyer.dev@email.com | +91 98333 44556
+GitHub: github.com/ananyaiyer-backend
+
+SUMMARY
+Backend Engineer with 4 years of experience building resilient REST APIs, distributed backends, and high-performance database architectures. Proficient in Node.js, Express, Python, MySQL, and MongoDB. Strong proponent of Test-Driven Development (TDD), API benchmarking, and clean architecture.
+
+SKILLS
+• Backend: Node.js, Express.js, Python, FastAPI, Django, REST APIs
+• Databases: MySQL, MongoDB, PostgreSQL, Redis, Elasticsearch, Query Tuning
+• Testing: Jest, PyTest, Supertest, TDD, Load Testing (k6)
+• DevOps & Tools: Git, GitHub, Docker, Linux, Postman, Swagger/OpenAPI
+• Concepts: Concurrency, Database Transactions, Data Modeling, Secure Coding
+
+EXPERIENCE
+Backend Software Engineer | NexusPay Solutions | Bangalore, India | 2022 – Present
+• Designed secure RESTful APIs using Node.js and Express handling 500+ requests per second.
+• Optimized MySQL database queries and indexed MongoDB collections, reducing average latency by 35%.
+• Established test-driven development (TDD) culture with 90%+ unit test coverage using Jest and PyTest.
+• Conducted code reviews, load testing, and database migration scripts.
+
+Software Engineer | AlphaByte Systems | Bangalore, India | 2020 – 2022
+• Built microservices in Node.js and Python for automated transaction processing.
+• Created normalized relational schemas in MySQL and managed caching layers in Redis.
+
+EDUCATION
+B.Tech in Computer Science | National Institute of Technology (NIT) Karnataka (2016 – 2020)

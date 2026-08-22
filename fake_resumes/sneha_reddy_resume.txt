@@ -1,0 +1,26 @@
+SNEHA REDDY
+Senior Enterprise Java Developer
+Hyderabad, India | sneha.reddy.enterprise@email.com | +91 98555 66778
+LinkedIn: linkedin.com/in/snehareddy-java
+
+SUMMARY
+Senior Java Developer with 5 years of enterprise application development experience. Specialized in Java 17, Spring Boot, Hibernate ORM, Apache Kafka, and Oracle RDBMS. Extensive experience building enterprise banking and financial backend systems.
+
+SKILLS
+• Languages & Frameworks: Java, Spring Boot, Spring MVC, Hibernate, JPA, Apache Kafka
+• Databases: Oracle DB, Microsoft SQL Server, PostgreSQL
+• Testing: JUnit 5, Mockito, TestNG
+• DevOps & Build: Maven, Gradle, Jenkins, Docker, Git
+• Architecture: Monolith to Microservices, Enterprise Integration Patterns, SOAP & REST
+
+EXPERIENCE
+Senior Software Engineer | Capgemini | Hyderabad, India | 2021 – Present
+• Developed mission-critical enterprise banking services using Spring Boot and Oracle database.
+• Designed event-driven messaging pipelines using Apache Kafka.
+• Wrote unit tests using JUnit and Mockito to ensure robust business logic execution.
+
+Java Developer | Infosys | Hyderabad, India | 2019 – 2021
+• Built SOAP and RESTful web services in Java/Spring framework for insurance clients.
+
+EDUCATION
+B.Tech in Information Technology | JNTU Hyderabad (2015 – 2019)
