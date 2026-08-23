@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Smart Resume Screener{% endblock %}</title>
+  <meta name="description" content="AI-powered resume screening and candidate ranking tool for modern recruiters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ── Navigation Bar ─────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="{{ url_for('main.index') }}" class="nav-brand">
+    <span class="brand-icon">⚡</span>
+    <span class="brand-text">SmartScreen<span class="brand-ai">AI</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="{{ url_for('main.index') }}" class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">
+      New Screen
+    </a>
+    <a href="{{ url_for('main.dashboard') }}" class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}">
+      Dashboard
+    </a>
+  </div>
+</nav>
+
+<!-- ── Flash Messages ─────────────────────────────────────────────────────── -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">
+          <span>{{ message }}</span>
+          <button onclick="this.parentElement.remove()" class="flash-close">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ── Main Content ───────────────────────────────────────────────────────── -->
+<main class="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <p>SmartScreenAI &mdash; AI-Powered Resume Screening &copy; 2025</p>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

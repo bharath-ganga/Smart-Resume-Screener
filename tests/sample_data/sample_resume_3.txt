@@ -1,0 +1,45 @@
+Marcus Chen
+marcus.chen@outlook.com | +1-555-0203 | linkedin.com/in/marcuschen
+
+PROFESSIONAL SUMMARY
+Backend Software Engineer with 5 years of experience in Java, Spring Boot, and microservices architecture. Passionate about building high-availability financial systems.
+
+SKILLS
+Languages: Java, Kotlin, SQL, Python (basic)
+Frameworks: Spring Boot, Spring Cloud, Hibernate, JUnit
+Architecture: Microservices, Event-Driven, REST, gRPC
+DevOps: Kubernetes, Docker, Jenkins, GitHub Actions, Terraform
+Databases: PostgreSQL, Oracle, Redis, Elasticsearch
+Cloud: AWS (ECS, RDS, SQS, CloudFormation)
+Other: Apache Kafka, Maven, Git, JIRA
+
+WORK EXPERIENCE
+Senior Backend Engineer — FinServ Solutions  (Mar 2019 – Present)
+- Architected event-driven microservices platform handling $50M+ in daily transactions
+- Led migration from monolith to 12 microservices, achieving 99.99% uptime SLA
+- Designed fault-tolerant payment processing with idempotent APIs and circuit breakers
+- Mentored 3 junior engineers; conducted code reviews and design sessions
+
+Backend Developer — BankTech Corp  (Jun 2017 – Feb 2019)
+- Built RESTful APIs for retail banking portal used by 200,000 customers
+- Optimized PostgreSQL queries, reducing average response time from 800ms to 120ms
+
+EDUCATION
+M.S. Software Engineering — Carnegie Mellon University  (2015–2017)
+GPA: 3.9/4.0
+
+B.Eng. Computer Engineering — University of Toronto  (2011–2015)
+
+PROJECTS
+Payment Gateway Service
+- Fault-tolerant payment processing service with Saga pattern for distributed transactions
+- Technologies: Java, Spring Boot, Kafka, PostgreSQL, Redis
+- Processes 500+ TPS with <200ms P99 latency
+
+Banking API Gateway
+- Unified API gateway with rate limiting, authentication, and request routing
+- Technologies: Spring Cloud Gateway, OAuth2, Redis
+
+PUBLICATIONS & TALKS
+- "Scaling Microservices in Financial Systems" — QCon 2023
+- Java Champion nominee (2022)

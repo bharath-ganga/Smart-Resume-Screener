@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}{{ candidate.name }} — SmartScreenAI{% endblock %}
+
+{% block content %}
+
+<!-- ── Back Navigation ────────────────────────────────────────────────────── -->
+<div class="breadcrumb">
+  <a href="{{ url_for('main.dashboard', jd_id=jd.id) }}" class="breadcrumb-link">← Dashboard</a>
+  <span class="breadcrumb-sep">/</span>
+  <span>{{ candidate.name }}</span>
+</div>
+
+<!-- ── Candidate Header ───────────────────────────────────────────────────── -->
+<div class="detail-header">
+  <div class="detail-avatar">{{ candidate.name[0]|upper if candidate.name else '?' }}</div>
+  <div class="detail-header-info">
+    <h1 class="detail-name">{{ candidate.name }}</h1>
+    <div class="detail-contact">
+      {% if candidate.email %}
+      <span class="contact-item">✉️ {{ candidate.email }}</span>
+      {% endif %}
+      {% if candidate.phone %}
+      <span class="contact-item">📞 {{ candidate.phone }}</span>
+      {% endif %}
+      <span class="contact-item">📄 {{ candidate.filename }}</span>
+    </div>
+  </div>
+  <div class="detail-score-wrap">
+    <!-- Large score ring -->
+    <div class="large-score-ring">
+      <svg viewBox="0 0 120 120" class="score-svg-large">
+        <circle cx="60" cy="60" r="50" class="ring-bg-large"/>
+        <circle
+          cx="60" cy="60" r="50"
+          class="ring-fill-large ring-{{ candidate.status_color }}"
+          stroke-dasharray="{{ (candidate.overall_score / 100 * 314.16)|round(1) }} 314.16"
+          stroke-dashoffset="78.54"
+          style="transition: stroke-dasharray 1s ease;"
+        />
+      </svg>
+      <div class="large-score-text">
+        <span class="large-score-value">{{ candidate.overall_score|round|int }}</span>
+        <span class="large-score-unit">%</span>
+      </div>
+    </div>
+    <!-- Recommendation badge -->
+    {% if candidate.recommendation == 'Shortlisted' %}
+    <span class="badge badge-shortlisted badge-lg">✅ Shortlisted</span>
+    {% elif candidate.recommendation == 'Review' %}
+    <span class="badge badge-review badge-lg">🔍 For Review</span>
+    {% elif candidate.recommendation == 'Not Recommended' %}
+    <span class="badge badge-rejected badge-lg">❌ Not Recommended</span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ── Two-column Layout ──────────────────────────────────────────────────── -->
+<div class="detail-grid">
+
+  <!-- ── Left Column ────────────────────────────────────────────────────── -->
+  <div class="detail-left">
+
+    <!-- Score Breakdown -->
+    <div class="detail-card">
+      <h2 class="card-title">📊 Score Breakdown</h2>
+      <div class="breakdown-list">
+        {% set breakdown = candidate.score_breakdown %}
+        {% for label, score in breakdown.items() %}
+        <div class="breakdown-item">
+          <div class="breakdown-label">{{ label }}</div>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar">
+              <div
+                class="breakdown-fill {% if score >= 70 %}fill-green{% elif score >= 45 %}fill-yellow{% else %}fill-red{% endif %}"
+                style="width: {{ score }}%"
+              ></div>
+            </div>
+            <span class="breakdown-val">{{ score|round|int }}%</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Matched Skills -->
+    <div class="detail-card">
+      <h2 class="card-title">✅ Matched Skills</h2>
+      <div class="pills-wrap">
+        {% for skill in candidate.matched_skills %}
+        <span class="pill pill-match">{{ skill }}</span>
+        {% endfor %}
+        {% if not candidate.matched_skills %}
+        <span class="empty-text">No matched skills identified.</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Missing Skills -->
+    <div class="detail-card">
+      <h2 class="card-title">⚠️ Missing Skills</h2>
+      <div class="pills-wrap">
+        {% for skill in candidate.missing_skills %}
+        <span class="pill pill-missing">{{ skill }}</span>
+        {% endfor %}
+        {% if not candidate.missing_skills %}
+        <span class="empty-text">No critical skill gaps identified.</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- AI Justification -->
+    <div class="detail-card card-highlight">
+      <h2 class="card-title">🤖 AI Recommendation</h2>
+      <p class="justification-text">{{ candidate.justification or 'No justification provided.' }}</p>
+    </div>
+
+  </div>
+
+  <!-- ── Right Column ───────────────────────────────────────────────────── -->
+  <div class="detail-right">
+
+    <!-- Strengths & Weaknesses -->
+    <div class="detail-card">
+      <h2 class="card-title">💪 Strengths</h2>
+      <ul class="analysis-list analysis-positive">
+        {% for s in candidate.strengths %}
+        <li>{{ s }}</li>
+        {% else %}
+        <li class="empty-text">No strengths identified.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="detail-card">
+      <h2 class="card-title">🔴 Weaknesses / Gaps</h2>
+      <ul class="analysis-list analysis-negative">
+        {% for w in candidate.weaknesses %}
+        <li>{{ w }}</li>
+        {% else %}
+        <li class="empty-text">No weaknesses identified.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Experience -->
+    <div class="detail-card">
+      <h2 class="card-title">💼 Experience</h2>
+      {% for exp in candidate.experience %}
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <div class="timeline-title">{{ exp.title }}</div>
+          <div class="timeline-sub">{{ exp.company }} &middot; {{ exp.duration }}</div>
+          <div class="timeline-desc">{{ exp.description }}</div>
+        </div>
+      </div>
+      {% else %}
+      <span class="empty-text">No experience information extracted.</span>
+      {% endfor %}
+    </div>
+
+    <!-- Education -->
+    <div class="detail-card">
+      <h2 class="card-title">🎓 Education</h2>
+      {% for edu in candidate.education %}
+      <div class="edu-item">
+        <div class="edu-degree">{{ edu.degree }}</div>
+        <div class="edu-inst">{{ edu.institution }}{% if edu.year %} &middot; {{ edu.year }}{% endif %}</div>
+        {% if edu.gpa %}<div class="edu-gpa">GPA: {{ edu.gpa }}</div>{% endif %}
+      </div>
+      {% else %}
+      <span class="empty-text">No education information extracted.</span>
+      {% endfor %}
+    </div>
+
+    <!-- Projects -->
+    {% if candidate.projects %}
+    <div class="detail-card">
+      <h2 class="card-title">🚀 Projects</h2>
+      {% for proj in candidate.projects %}
+      <div class="project-item">
+        <div class="project-name">{{ proj.name }}</div>
+        <div class="project-desc">{{ proj.description }}</div>
+        {% if proj.technologies %}
+        <div class="project-tech">
+          {% for tech in proj.technologies %}
+          <span class="pill pill-tech">{{ tech }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- All Skills -->
+    <div class="detail-card">
+      <h2 class="card-title">🛠️ All Extracted Skills</h2>
+      <div class="pills-wrap">
+        {% for skill in candidate.skills %}
+        <span class="pill pill-skill">{{ skill }}</span>
+        {% else %}
+        <span class="empty-text">No skills extracted.</span>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Collapsible Raw Text ────────────────────────────────────────────────── -->
+<details class="raw-text-section">
+  <summary class="raw-text-toggle">📃 View Extracted Resume Text (transparency)</summary>
+  <pre class="raw-text-content">{{ candidate.extracted_text or 'No text available.' }}</pre>
+</details>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Animate score ring on load
+  document.addEventListener('DOMContentLoaded', function () {
+    const fills = document.querySelectorAll('.breakdown-fill');
+    fills.forEach(el => {
+      const targetWidth = el.style.width;
+      el.style.width = '0%';
+      setTimeout(() => { el.style.width = targetWidth; }, 100);
+    });
+  });
+</script>
+{% endblock %}

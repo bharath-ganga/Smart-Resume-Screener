@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% if jd %} — {{ jd.title }}{% endif %} — SmartScreenAI{% endblock %}
+
+{% block content %}
+
+<!-- ── Dashboard Header ───────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Recruiter Dashboard</h1>
+    {% if jd %}
+    <div class="page-subtitle">
+      <span class="jd-badge">{{ jd.title }}</span>
+      <span class="jd-date">{{ jd.created_at.strftime('%b %d, %Y') }}</span>
+    </div>
+    {% endif %}
+  </div>
+  <div class="page-header-right">
+    <!-- Session switcher -->
+    {% if all_jds|length > 1 %}
+    <select class="session-select" onchange="window.location='/dashboard/' + this.value">
+      {% for j in all_jds %}
+      <option value="{{ j.id }}" {% if jd and j.id == jd.id %}selected{% endif %}>
+        {{ j.title }} ({{ j.created_at.strftime('%b %d') }})
+      </option>
+      {% endfor %}
+    </select>
+    {% endif %}
+    <a href="{{ url_for('main.index') }}" class="btn-secondary">
+      <span>+</span> New Session
+    </a>
+  </div>
+</div>
+
+{% if not jd %}
+<!-- Empty state -->
+<div class="empty-state">
+  <div class="empty-icon">📂</div>
+  <h2 class="empty-title">No screening sessions yet</h2>
+  <p class="empty-desc">Start by uploading resumes and a job description.</p>
+  <a href="{{ url_for('main.index') }}" class="btn-primary">Start Screening</a>
+</div>
+{% else %}
+
+<!-- ── Stats Row ──────────────────────────────────────────────────────────── -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total }}</div>
+    <div class="stat-label">Total Resumes</div>
+    <div class="stat-icon">📄</div>
+  </div>
+  <div class="stat-card stat-shortlisted">
+    <div class="stat-value">{{ stats.shortlisted }}</div>
+    <div class="stat-label">Shortlisted</div>
+    <div class="stat-icon">✅</div>
+  </div>
+  <div class="stat-card stat-review">
+    <div class="stat-value">{{ stats.review }}</div>
+    <div class="stat-label">For Review</div>
+    <div class="stat-icon">🔍</div>
+  </div>
+  <div class="stat-card stat-rejected">
+    <div class="stat-value">{{ stats.rejected }}</div>
+    <div class="stat-label">Not Recommended</div>
+    <div class="stat-icon">❌</div>
+  </div>
+  <div class="stat-card stat-score">
+    <div class="stat-value">{{ stats.avg_score }}<span class="stat-unit">%</span></div>
+    <div class="stat-label">Avg Match Score</div>
+    <div class="stat-icon">📊</div>
+  </div>
+</div>
+
+<!-- ── JD Summary ─────────────────────────────────────────────────────────── -->
+<div class="jd-summary-card">
+  <div class="jd-summary-header">
+    <h2 class="jd-summary-title">📋 Job Requirements</h2>
+    <button class="btn-ghost" onclick="toggleJD()">Toggle</button>
+  </div>
+  <div id="jdSummaryBody" class="jd-summary-body">
+    <div class="jd-pills-row">
+      <div class="jd-pills-group">
+        <span class="pills-label">Required Skills:</span>
+        {% for skill in jd.required_skills %}
+        <span class="pill pill-required">{{ skill }}</span>
+        {% endfor %}
+        {% if not jd.required_skills %}<span class="pill-empty">Not specified</span>{% endif %}
+      </div>
+      <div class="jd-pills-group">
+        <span class="pills-label">Preferred Skills:</span>
+        {% for skill in jd.preferred_skills %}
+        <span class="pill pill-preferred">{{ skill }}</span>
+        {% endfor %}
+        {% if not jd.preferred_skills %}<span class="pill-empty">Not specified</span>{% endif %}
+      </div>
+    </div>
+    <div class="jd-meta-row">
+      {% if jd.experience_requirements %}
+      <div class="jd-meta-item"><span class="meta-icon">⏱️</span> {{ jd.experience_requirements }}</div>
+      {% endif %}
+      {% if jd.education_requirements %}
+      <div class="jd-meta-item"><span class="meta-icon">🎓</span> {{ jd.education_requirements }}</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- ── Candidate Table ────────────────────────────────────────────────────── -->
+<div class="table-card">
+  <!-- Table toolbar -->
+  <div class="table-toolbar">
+    <input
+      type="text"
+      id="searchInput"
+      class="search-input"
+      placeholder="🔍  Search candidates…"
+      oninput="filterTable()"
+    />
+    <div class="filter-group">
+      <select id="filterStatus" class="filter-select" onchange="filterTable()">
+        <option value="">All Status</option>
+        <option value="Shortlisted">✅ Shortlisted</option>
+        <option value="Review">🔍 Review</option>
+        <option value="Not Recommended">❌ Not Recommended</option>
+      </select>
+      <select id="sortField" class="filter-select" onchange="filterTable()">
+        <option value="score-desc">Score ↓</option>
+        <option value="score-asc">Score ↑</option>
+        <option value="name-asc">Name A–Z</option>
+        <option value="name-desc">Name Z–A</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table class="candidate-table" id="candidateTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Candidate</th>
+          <th>Match Score</th>
+          <th>Skills Match</th>
+          <th>Recommendation</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        {% for c in candidates %}
+        <tr
+          class="table-row"
+          data-name="{{ c.name|lower }}"
+          data-status="{{ c.recommendation }}"
+          data-score="{{ c.overall_score }}"
+          data-filename="{{ c.filename|lower }}"
+        >
+          <td class="rank-cell">{{ loop.index }}</td>
+          <td class="candidate-cell">
+            <div class="candidate-info">
+              <div class="candidate-avatar">{{ c.name[0]|upper if c.name else '?' }}</div>
+              <div class="candidate-details">
+                <div class="candidate-name">{{ c.name }}</div>
+                <div class="candidate-file">{{ c.filename }}</div>
+                {% if c.email %}
+                <div class="candidate-email">{{ c.email }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </td>
+          <td class="score-cell">
+            {% if c.status == 'analyzed' %}
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 40 40">
+                <circle cx="20" cy="20" r="16" class="ring-bg"/>
+                <circle
+                  cx="20" cy="20" r="16"
+                  class="ring-fill ring-{{ c.status_color }}"
+                  stroke-dasharray="{{ (c.overall_score / 100 * 100.53)|round(1) }} 100.53"
+                  stroke-dashoffset="25.13"
+                />
+              </svg>
+              <span class="score-text">{{ c.overall_score|round|int }}%</span>
+            </div>
+            {% elif c.status == 'error' %}
+            <span class="badge badge-error">Error</span>
+            {% else %}
+            <span class="badge badge-pending">Pending</span>
+            {% endif %}
+          </td>
+          <td class="skills-cell">
+            {% if c.status == 'analyzed' %}
+            <div class="skills-count">
+              <span class="skills-matched">✓ {{ c.matched_skills|length }}</span>
+              <span class="skills-sep">/</span>
+              <span class="skills-missing">✗ {{ c.missing_skills|length }}</span>
+            </div>
+            {% else %}—{% endif %}
+          </td>
+          <td class="rec-cell">
+            {% if c.recommendation == 'Shortlisted' %}
+            <span class="badge badge-shortlisted">✅ Shortlisted</span>
+            {% elif c.recommendation == 'Review' %}
+            <span class="badge badge-review">🔍 Review</span>
+            {% elif c.recommendation == 'Not Recommended' %}
+            <span class="badge badge-rejected">❌ Not Recommended</span>
+            {% elif c.status == 'error' %}
+            <span class="badge badge-error" title="{{ c.error_message }}">⚠️ Error</span>
+            {% else %}
+            <span class="badge badge-pending">⏳ Pending</span>
+            {% endif %}
+          </td>
+          <td class="action-cell">
+            <a href="{{ url_for('main.candidate_detail', candidate_id=c.id) }}" class="btn-view">
+              View Details →
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+        {% if not candidates %}
+        <tr>
+          <td colspan="6" class="empty-row">No candidates found for this session.</td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    Showing <span id="visibleCount">{{ candidates|length }}</span> of {{ candidates|length }} candidates
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

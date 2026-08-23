@@ -1,0 +1,45 @@
+Priya Sharma
+priya.sharma@gmail.com | +91-98765-43210 | github.com/priyasharma
+
+OBJECTIVE
+Full Stack Developer with 3 years of experience in building scalable web applications. Looking to contribute to innovative products.
+
+TECHNICAL SKILLS
+Frontend: JavaScript, TypeScript, React.js, Next.js, HTML5, CSS3, Tailwind CSS
+Backend: Node.js, Express.js, REST APIs, GraphQL
+Database: MongoDB, MySQL, Firebase
+Tools: Git, Docker (basics), Jest, Webpack, Figma
+
+WORK EXPERIENCE
+Full Stack Developer — StartupXYZ  (Aug 2021 – Present)
+- Built React-based SaaS dashboard serving 50,000+ daily active users
+- Reduced initial page load time by 40% through code splitting and lazy loading
+- Implemented real-time notifications using WebSockets and Socket.io
+- Collaborated with designers and product team in an Agile environment
+
+Junior Developer — WebAgency Pvt Ltd  (Jan 2021 – Jul 2021)
+- Developed responsive landing pages and e-commerce components
+- Maintained legacy PHP/jQuery codebase and migrated to React
+
+EDUCATION
+B.Tech Information Technology — IIT Bombay  (2017–2021)
+CGPA: 8.9/10
+
+PROJECTS
+E-commerce Platform
+- Full-stack e-commerce application with cart, payment (Stripe), and admin panel
+- Tech stack: React, Node.js, MongoDB, Stripe API
+- Handled 10,000+ product listings with search and filter
+
+Real-time Chat Application
+- Group chat app with private messaging, file sharing, and online indicators
+- Tech stack: Socket.io, React, Express, MongoDB
+- Supports 1,000+ concurrent connections
+
+Portfolio Website (github.com/priyasharma/portfolio)
+- Personal portfolio with animations and project showcase
+- Tech stack: Next.js, Framer Motion, Vercel
+
+ACHIEVEMENTS
+- Winner — HackIndia 2022 (Track: Best FinTech Solution)
+- 5-star rating on Upwork for freelance React projects

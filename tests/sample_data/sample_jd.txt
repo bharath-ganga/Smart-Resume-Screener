@@ -1,0 +1,37 @@
+Senior Machine Learning Engineer
+
+Company: TechVision AI
+Location: Remote / Hybrid (San Francisco, CA)
+Type: Full-time
+
+ABOUT THE ROLE
+We are looking for a Senior Machine Learning Engineer to join our growing AI team. You will design, build, and maintain production-grade ML systems that power our core product. You will collaborate closely with data scientists, product managers, and platform engineers.
+
+RESPONSIBILITIES
+- Design and implement scalable ML pipelines for training and inference
+- Deploy and monitor ML models in production environments
+- Collaborate with data scientists to productionize experiments
+- Build MLOps infrastructure: CI/CD for models, automated retraining, drift detection
+- Mentor junior engineers and contribute to technical roadmap
+
+REQUIRED QUALIFICATIONS
+- 3+ years of hands-on experience in machine learning engineering
+- Strong proficiency in Python and SQL
+- Experience with deep learning frameworks: TensorFlow or PyTorch
+- Experience with cloud platforms: AWS, GCP, or Azure
+- Familiarity with Docker and containerization
+- Experience with data pipeline tools (Spark, Kafka, or similar)
+- Strong understanding of ML fundamentals: model evaluation, feature engineering, hyperparameter tuning
+
+PREFERRED QUALIFICATIONS
+- Experience with MLflow, Kubeflow, or similar MLOps tools
+- Knowledge of FastAPI or Flask for model serving
+- Familiarity with Kubernetes and distributed systems
+- Contributions to open-source ML projects
+- MS or PhD in Computer Science, Statistics, or related field
+
+EDUCATION
+Bachelor's degree minimum in Computer Science, Mathematics, Statistics, or a related field. Advanced degree preferred.
+
+COMPENSATION
+$150,000 – $200,000 base salary + equity + benefits

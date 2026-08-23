@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}New Screening Session — SmartScreenAI{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+  <div class="hero-badge">
+    <span class="pulse-dot"></span>
+    AI-Powered Screening
+  </div>
+  <h1 class="hero-title">Find Your <span class="gradient-text">Perfect Candidate</span></h1>
+  <p class="hero-subtitle">
+    Upload resumes and a job description. Our AI will extract, analyse, and rank every candidate
+    in seconds with detailed semantic matching.
+  </p>
+</div>
+
+<!-- ── Upload Card ────────────────────────────────────────────────────────── -->
+<div class="upload-card">
+  <form id="uploadForm" action="{{ url_for('upload.upload') }}" method="POST" enctype="multipart/form-data">
+
+    <!-- Job Description -->
+    <div class="form-section">
+      <label class="form-label" for="job_description">
+        <span class="label-icon">📋</span>
+        Job Description
+        <span class="required">*</span>
+      </label>
+      <textarea
+        id="job_description"
+        name="job_description"
+        class="form-textarea"
+        placeholder="Paste the full job description here — title, responsibilities, required skills, qualifications, etc."
+        rows="10"
+        required
+      ></textarea>
+      <div class="char-counter"><span id="jdCharCount">0</span> characters</div>
+    </div>
+
+    <!-- Resume Upload -->
+    <div class="form-section">
+      <label class="form-label">
+        <span class="label-icon">📄</span>
+        Resume Files
+        <span class="required">*</span>
+      </label>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">⬆️</div>
+        <div class="drop-title">Drag &amp; drop resumes here</div>
+        <div class="drop-sub">or click to browse &mdash; PDF and TXT accepted &mdash; max 16 MB each</div>
+        <input
+          type="file"
+          id="resumeFiles"
+          name="resumes[]"
+          multiple
+          accept=".pdf,.txt"
+          class="file-input"
+        />
+      </div>
+      <!-- File list preview -->
+      <ul class="file-list" id="fileList"></ul>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn-primary" id="submitBtn">
+      <span class="btn-icon">🚀</span>
+      <span id="submitText">Analyse Resumes</span>
+    </button>
+
+  </form>
+</div>
+
+<!-- ── How It Works ───────────────────────────────────────────────────────── -->
+<div class="how-it-works">
+  <h2 class="section-title">How It Works</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-number">01</div>
+      <div class="step-icon">📋</div>
+      <h3 class="step-title">Paste Job Description</h3>
+      <p class="step-desc">The AI parses requirements, skills, and experience criteria automatically.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">02</div>
+      <div class="step-icon">📤</div>
+      <h3 class="step-title">Upload Resumes</h3>
+      <p class="step-desc">Upload multiple PDF or TXT resumes in one go — up to 20 files.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">03</div>
+      <div class="step-icon">🤖</div>
+      <h3 class="step-title">AI Analysis</h3>
+      <p class="step-desc">Semantic matching compares skills, experience, projects, and overall fit.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">04</div>
+      <div class="step-icon">🏆</div>
+      <h3 class="step-title">Ranked Results</h3>
+      <p class="step-desc">View candidates ranked by match score with detailed AI justifications.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Processing Overlay ─────────────────────────────────────────────────── -->
+<div class="overlay" id="processingOverlay" style="display:none;">
+  <div class="overlay-card">
+    <div class="spinner"></div>
+    <h2 class="overlay-title">Analysing Resumes…</h2>
+    <p class="overlay-sub" id="overlayMessage">Extracting text and running AI matching…</p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

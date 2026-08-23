@@ -1,0 +1,42 @@
+Alex Johnson
+alex.johnson@email.com | +1-555-0101 | linkedin.com/in/alexjohnson | github.com/alexjohnson
+
+SUMMARY
+Senior Machine Learning Engineer with 4+ years of experience building and deploying production ML systems at scale. Passionate about turning data into business value.
+
+SKILLS
+Programming: Python, SQL, Bash, Scala
+ML/AI: TensorFlow, PyTorch, scikit-learn, Keras, MLflow, Feature Engineering, Model Deployment
+Cloud & DevOps: AWS (SageMaker, EC2, S3, Lambda), Docker, Kubernetes, CI/CD, GitHub Actions
+Data: Pandas, NumPy, Spark, Kafka, PostgreSQL, Redis
+Other: FastAPI, REST APIs, Git, Agile/Scrum
+
+EXPERIENCE
+Senior ML Engineer — DataTech Inc.  (Jan 2021 – Present)
+- Built and deployed ML pipelines processing 10M+ records daily on AWS SageMaker
+- Led a team of 4 engineers to deliver a real-time recommendation engine reducing churn by 18%
+- Reduced model inference latency by 40% through TensorRT optimization
+- Established MLOps best practices: automated retraining, model monitoring, drift detection
+
+Data Scientist — Analytics Corp  (Jun 2020 – Dec 2020)
+- Developed predictive models for customer churn with 89% AUC
+- Built automated ETL pipelines reducing data prep time from 8 hours to 30 minutes
+- Delivered weekly insights dashboards to C-suite stakeholders
+
+EDUCATION
+B.Sc. Computer Science — Massachusetts Institute of Technology  (2016–2020)
+GPA: 3.8/4.0 | Relevant coursework: ML, Deep Learning, Distributed Systems, Algorithms
+
+PROJECTS
+Real-time Fraud Detection System
+- Designed a streaming ML system detecting fraudulent transactions with <100ms latency
+- Technologies: Python, Apache Kafka, TensorFlow, Redis, Docker
+- Achieved 97.3% precision with <0.5% false positive rate
+
+Open-Source NLP Toolkit (500+ GitHub stars)
+- Created a Python library for multilingual text preprocessing and embedding
+- Technologies: Python, Transformers, PyPI
+
+CERTIFICATIONS
+- AWS Certified Machine Learning Specialty
+- Google Professional Data Engineer
