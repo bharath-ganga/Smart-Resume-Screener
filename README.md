@@ -141,6 +141,28 @@ Scoring guide:
 
 ---
 
+## 📊 Sample Screening Results & Benchmark
+
+Below is an actual screening benchmark of **11 candidate resumes** screened against a **Full Stack Engineer** job description using Google Gemini:
+
+| Rank | Candidate | Email | Score | Match % | Recommendation | Shortlisted | Summary |
+|:---:|---|---|:---:|:---:|---|:---:|---|
+| **1** | **Priya Sharma** | `priya.sharma.tech@email.com` | **10/10** | 100% | ⭐ Strongly Recommend | ✅ YES | Lead engineer with 4.5+ yrs in React, Svelte, Node.js, SQL/NoSQL & TDD (88% coverage). |
+| **2** | **Vikram Patel** | `vikram.patel.code@email.com` | **8/10** | 85% | 👍 Recommend | ✅ YES | 2 yrs direct experience in React, Node.js, Express & MongoDB with REST API development. |
+| **3** | **Arjun Mehta** | `arjun.mehta.dev@email.com` | **8/10** | 95% | 👍 Recommend | ✅ YES | Strong junior full-stack developer with React, Node.js, MySQL, MongoDB, and Jest/TDD. |
+| **4** | **Rohan Verma** | `rohan.verma.ui@email.com` | **7/10** | 78% | 👍 Recommend | ✅ YES | Exceptional frontend specialist (React, Svelte, Vue, Next.js, TDD, Lighthouse 96). |
+| **5** | **Ananya Iyer** | `ananya.iyer.dev@email.com` | **7/10** | 75% | 👍 Recommend | ✅ YES | High-performing backend specialist (4 yrs Node.js, MySQL/MongoDB optimization, TDD). |
+| **6** | **Rahul Joshi** | `rahul.joshi.dev@email.com` | **4/10** | 40% | 🤔 Maybe | ❌ NO | Entry-level frontend intern with React/Git; lacks backend Node.js, MongoDB & TDD. |
+| **7** | **Sneha Reddy** | `sneha.reddy.enterprise@email.com` | **3/10** | 30% | 🚫 Not Recommended | ❌ NO | Java/Spring backend engineer; lacks Node.js and modern frontend frameworks. |
+| **8** | **Sameer Khan** | `sameer.khan.qa@email.com` | **3/10** | 35% | 🚫 Not Recommended | ❌ NO | QA Automation Engineer with testing expertise; lacks core full-stack dev experience. |
+| **9** | **Kavita Desai** | `kavita.desai.ai@email.com` | **3/10** | 25% | 🚫 Not Recommended | ❌ NO | ML/Data Science specialist; skillset misaligned with web application full-stack stack. |
+| **10** | **Divya Menon** | `divya.menon.app@email.com` | **3/10** | 25% | 🚫 Not Recommended | ❌ NO | Mobile developer (MVVM/Clean Architecture); lacks web full-stack technologies. |
+| **11** | **Aditya Nair** | `aditya.nair.cloud@email.com` | **3/10** | 25% | 🚫 Not Recommended | ❌ NO | DevOps & Cloud Infrastructure specialist; lacks application-level development stack. |
+
+> 📥 Download the complete raw CSV dataset with full strengths & gaps analysis: [`sample_screening_results.csv`](sample_screening_results.csv)
+
+---
+
 ## 🚀 Quick Start
 
 ### Prerequisites
