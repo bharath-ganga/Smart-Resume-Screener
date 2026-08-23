@@ -194,7 +194,27 @@ npm install
 npm run dev
 ```
 
-Frontend available at: **http://localhost:8000** (or **http://localhost:5173**)
+Frontend available at: **http://localhost:5173**
+
+---
+
+### ⚡ Single Command Startup (Frontend + Backend)
+
+To launch both the FastAPI backend and Vite React frontend concurrently with a single command from the project root:
+
+```bash
+python start.py
+```
+
+*Or on Windows:*
+```cmd
+start.bat
+```
+
+*Or on Linux/macOS:*
+```bash
+./start.sh
+```
 
 ---
 
