@@ -14,11 +14,13 @@
 
 ## 📸 Demo
 
+🌐 **Live Application:** [https://frontend-alpha-eight-95.vercel.app/](https://frontend-alpha-eight-95.vercel.app/)
+
 | Landing Page | Dashboard | Candidate Detail |
 |---|---|---|
 | Upload JD + resumes | Ranked candidate table | Full AI analysis |
 
-**Run immediately in demo mode** (no API key needed — uses realistic mock data).
+**Try it live online** or **run locally in demo mode** (no API key needed — uses realistic mock data).
 
 ---
 
@@ -454,7 +456,9 @@ All tests use **demo mode** (in-memory SQLite, mock LLM responses) — no API ke
 
 ## 🎬 Demo Instructions (2–3 minute walkthrough)
 
-1. **Start the app** → `python app.py` → open http://localhost:5000
+> 💡 **Live Demo URL:** [https://frontend-alpha-eight-95.vercel.app/](https://frontend-alpha-eight-95.vercel.app/) (Instant access, no local setup required)
+
+1. **Open the app** → Visit the [Live Demo](https://frontend-alpha-eight-95.vercel.app/) or run locally via `python app.py` (http://localhost:5000)
 2. **Paste the sample JD** from `tests/sample_data/sample_jd.txt`
 3. **Upload 2–3 sample resumes** from `tests/sample_data/`
 4. **Watch the analysis overlay** — press submit and observe the animated processing screen
