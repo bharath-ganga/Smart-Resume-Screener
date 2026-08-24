@@ -186,8 +186,8 @@ smart-resume-screener/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/smart-resume-screener.git
-cd smart-resume-screener
+git clone https://github.com/bharath-ganga/Smart-Resume-Screener.git
+cd Smart-Resume-Screener
 
 # 2. Create and activate a virtual environment (recommended)
 python -m venv venv
